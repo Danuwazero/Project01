@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayurveda und Wellness Massage Elsdorf</title>
+    <meta name="description" content="Traditionelle ayurvedische Massagen in Elsdorf – Entspannung und Wohlbefinden durch Abhyanga, Rückenmassage, Fußreflexzonenmassage und mehr.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    gold: { 50:'#FBF7F0',100:'#F5EFE6',200:'#EDE3D0',300:'#DFD0B0',400:'#C8A96E',500:'#A88B4A',600:'#8B6F35',700:'#6E5628',800:'#5C4033',900:'#3D2B1F' },
+                    sage: { 50:'#F0F4E8',100:'#E8EDE0',200:'#D4DEC6',300:'#B5C49A',400:'#8B9A5B',500:'#6B7F3B',600:'#556530' },
+                },
+                fontFamily: {
+                    display: ['Playfair Display','serif'],
+                    body: ['Inter','sans-serif'],
+                },
+            }
+        }
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Inter',sans-serif; color:#3D2B1F; background:#FBF7F0; overflow-x:hidden; }
+
+        ::selection { background:#C8A96E; color:#fff; }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background:#F5EFE6; }
+        ::-webkit-scrollbar-thumb { background:#C8A96E; border-radius:4px; }
+
+        /* ── Animations ── */
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+        @keyframes float1 { 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-20px) rotate(5deg); } }
+        @keyframes float2 { 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-15px) rotate(-3deg); } }
+        @keyframes shimmer { 0%{ background-position:-200% center; } 100%{ background-position:200% center; } }
+        @keyframes pulseGlow { 0%,100%{ box-shadow:0 0 0 0 rgba(37,211,102,.4); } 50%{ box-shadow:0 0 0 14px rgba(37,211,102,0); } }
+        @keyframes heroLine { from { width:0; } to { width:80px; } }
+        @keyframes scaleIn { from { opacity:0; transform:scale(.9); } to { opacity:1; transform:scale(1); } }
+
+        .anim-fade-up { opacity:0; transform:translateY(40px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+        .anim-fade-up.visible { opacity:1; transform:translateY(0); }
+        .anim-fade { opacity:0; transition: opacity .8s ease; }
+        .anim-fade.visible { opacity:1; }
+        .anim-scale { opacity:0; transform:scale(.92); transition: opacity .7s ease, transform .7s ease; }
+        .anim-scale.visible { opacity:1; transform:scale(1); }
+
+        .hero-title { animation: fadeInUp 1s cubic-bezier(.16,1,.3,1) .2s both; }
+        .hero-sub { animation: fadeInUp 1s cubic-bezier(.16,1,.3,1) .5s both; }
+        .hero-line { animation: heroLine .8s ease .7s both; }
+        .hero-ctas { animation: fadeInUp 1s cubic-bezier(.16,1,.3,1) .9s both; }
+        .hero-deco1 { animation: float1 8s ease-in-out infinite; }
+        .hero-deco2 { animation: float2 10s ease-in-out infinite 1s; }
+
+        /* ── Gold Gradient Text ── */
+        .gold-text {
+            background: linear-gradient(135deg, #C8A96E 0%, #E8D5A8 40%, #A88B4A 70%, #C8A96E 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gold-text-shimmer {
+            background: linear-gradient(90deg, #C8A96E, #E8D5A8, #C8A96E, #E8D5A8, #C8A96E);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* ── Service Card ── */
+        .service-card {
+            background: #FFFCF7;
+            border: 1px solid #EDE3D0;
+            border-radius: 20px;
+            transition: all .4s cubic-bezier(.16,1,.3,1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content:'';
+            position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, #C8A96E, #8B9A5B);
+            opacity:0; transition: opacity .4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(160,120,50,.12), 0 0 0 1px rgba(200,169,110,.3);
+        }
+        .service-card:hover::before { opacity:1; }
+
+        /* ── Button Glow ── */
+        .btn-gold {
+            background: linear-gradient(135deg, #C8A96E, #A88B4A);
+            color: #fff;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all .3s ease;
+        }
+        .btn-gold::after {
+            content:'';
+            position:absolute; inset:0;
+            background: linear-gradient(135deg, rgba(255,255,255,.2), transparent);
+            opacity:0; transition: opacity .3s ease;
+        }
+        .btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(200,169,110,.4); }
+        .btn-gold:hover::after { opacity:1; }
+
+        .btn-outline {
+            border: 1.5px solid #C8A96E;
+            color: #C8A96E;
+            background: transparent;
+            transition: all .3s ease;
+        }
+        .btn-outline:hover { background:#C8A96E; color:#fff; transform:translateY(-2px); box-shadow:0 8px 30px rgba(200,169,110,.3); }
+
+        /* ── Form Input ── */
+        .form-input {
+            width:100%; padding:14px 18px;
+            border:1.5px solid #EDE3D0; border-radius:12px;
+            background:#FFFCF7; color:#3D2B1F;
+            font-family:'Inter',sans-serif; font-size:15px;
+            transition: all .3s ease; outline:none;
+        }
+        .form-input:focus { border-color:#C8A96E; box-shadow:0 0 0 3px rgba(200,169,110,.15); }
+        .form-input::placeholder { color:#A89B8C; }
+        .form-input.error { border-color:#D97756; box-shadow:0 0 0 3px rgba(217,119,86,.15); }
+
+        /* ── Nav link underline ── */
+        .nav-link { position:relative; }
+        .nav-link::after {
+            content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px;
+            background:#C8A96E; transition: width .3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+        /* ── WhatsApp Float ── */
+        .whatsapp-float {
+            position:fixed; bottom:28px; right:28px; z-index:999;
+            width:60px; height:60px; border-radius:50%;
+            background:#25D366; color:#fff;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 4px 20px rgba(37,211,102,.35);
+            transition: all .3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+        .whatsapp-float:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,.5); }
+
+        /* ── Scroll Top ── */
+        .scroll-top {
+            position:fixed; bottom:100px; right:32px; z-index:998;
+            width:44px; height:44px; border-radius:50%;
+            background:rgba(61,43,31,.8); color:#FBF7F0;
+            display:flex; align-items:center; justify-content:center;
+            opacity:0; transform:translateY(20px);
+            transition: all .3s ease; cursor:pointer;
+            backdrop-filter:blur(8px);
+        }
+        .scroll-top.show { opacity:1; transform:translateY(0); }
+        .scroll-top:hover { background:#3D2B1F; }
+
+        /* ── Mobile Menu ── */
+        .mobile-overlay {
+            position:fixed; inset:0; z-index:90;
+            background:rgba(61,43,31,.5); backdrop-filter:blur(4px);
+            opacity:0; pointer-events:none; transition: opacity .3s ease;
+        }
+        .mobile-overlay.open { opacity:1; pointer-events:auto; }
+        .mobile-drawer {
+            position:fixed; top:0; right:0; bottom:0; z-index:91;
+            width:300px; max-width:85vw; background:#FFFCF7;
+            transform:translateX(100%); transition: transform .4s cubic-bezier(.16,1,.3,1);
+            box-shadow:-10px 0 40px rgba(61,43,31,.15);
+        }
+        .mobile-drawer.open { transform:translateX(0); }
+
+        /* ── Section Divider Wave ── */
+        .wave-divider svg { display:block; width:100%; height:auto; }
+
+        /* ── Lotus SVG decoration ── */
+        .lotus-deco { opacity:.06; }
+
+        /* ── Toast ── */
+        .toast {
+            position:fixed; top:100px; left:50%; transform:translateX(-50%) translateY(-20px);
+            z-index:9999; padding:16px 32px; border-radius:14px;
+            font-family:'Inter',sans-serif; font-size:15px; font-weight:500;
+            opacity:0; pointer-events:none;
+            transition: all .4s cubic-bezier(.16,1,.3,1);
+        }
+        .toast.show { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+        .toast.success { background:#6B7F3B; color:#fff; }
+        .toast.error { background:#D97756; color:#fff; }
+
+        /* ── Decorative image mask ── */
+        .about-img-wrapper { position:relative; }
+        .about-img-wrapper::before {
+            content:'';
+            position:absolute; top:-12px; left:-12px; right:12px; bottom:12px;
+            border:2px solid #C8A96E; border-radius:24px;
+            z-index:0;
+        }
+        .about-img-wrapper img {
+            position:relative; z-index:1;
+            border-radius:20px;
+            width:100%; height:100%; object-fit:cover;
+        }
+
+        /* ── Map container ── */
+        .map-container {
+            border-radius:20px; overflow:hidden;
+            border:2px solid #EDE3D0;
+            box-shadow:0 10px 40px rgba(160,120,50,.08);
+        }
+
+        /* ── Lang Switcher ── */
+        .lang-btn { transition: all .2s ease; cursor:pointer; }
+        .lang-btn.active { background:#C8A96E; color:#fff; }
+
+        /* ── Header glass ── */
+        .header-glass { transition: all .4s ease; }
+        .header-glass.scrolled {
+            background:rgba(251,247,240,.92);
+            backdrop-filter:blur(16px);
+            box-shadow:0 4px 30px rgba(61,43,31,.06);
+        }
+
+        /* ── Hero BG Pattern ── */
+        .hero-pattern {
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(200,169,110,.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139,154,91,.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(200,169,110,.04) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="font-body">
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div id="toast" class="toast"></div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="header" class="header-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <!-- Logo (Updated with img tag) -->
+        <a href="#home" class="flex items-center gap-3 group">
+            <!-- Replace 'logo.png' with your actual logo file name -->
+            <img src="logo.png" alt="Ayurveda und Wellness Massage Elsdorf Logo" class="h-12 md:h-14 w-auto transition-transform duration-300 group-hover:scale-105">
+            <div>
+                <span class="font-display font-semibold text-gold-900 text-base leading-tight block" data-i18n="header_brand">Ayurveda Elsdorf</span>
+                <span class="text-xs text-gold-500 font-medium tracking-wider uppercase hidden sm:block" data-i18n="header_sub">Wellness & Massage</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8">
+            <a href="#home" class="nav-link text-sm font-medium text-gold-800 hover:text-gold-500 transition-colors" data-i18n="nav_home">Startseite</a>
+            <a href="#about" class="nav-link text-sm font-medium text-gold-800 hover:text-gold-500 transition-colors" data-i18n="nav_about">Über Mich</a>
+            <a href="#services" class="nav-link text-sm font-medium text-gold-800 hover:text-gold-500 transition-colors" data-i18n="nav_services">Leistungen</a>
+            <a href="#contact" class="nav-link text-sm font-medium text-gold-800 hover:text-gold-500 transition-colors" data-i18n="nav_contact">Kontakt</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <!-- Language Switcher -->
+            <div class="flex items-center bg-gold-100 rounded-full p-1">
+                <button onclick="setLanguage('de')" id="lang-de" class="lang-btn active text-xs font-semibold px-3 py-1.5 rounded-full" aria-label="Deutsch">DE</button>
+                <button onclick="setLanguage('en')" id="lang-en" class="lang-btn text-xs font-semibold px-3 py-1.5 rounded-full text-gold-600" aria-label="English">EN</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-toggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gold-100 transition-colors" aria-label="Menu">
+                <i data-lucide="menu" class="w-5 h-5 text-gold-800"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════ MOBILE DRAWER ═══════════ -->
+<div id="mobile-overlay" class="mobile-overlay"></div>
+<div id="mobile-drawer" class="mobile-drawer">
+    <div class="p-6">
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="Ayurveda Logo" class="h-9 w-auto">
+                <span class="font-display font-semibold text-gold-900" data-i18n="header_brand">Ayurveda Elsdorf</span>
+            </div>
+            <button id="menu-close" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gold-100 transition-colors" aria-label="Close">
+                <i data-lucide="x" class="w-5 h-5 text-gold-800"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+            <a href="#home" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-gold-800 font-medium hover:bg-gold-100 transition-colors" data-i18n="nav_home" onclick="closeMobileMenu()">Startseite</a>
+            <a href="#about" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-gold-800 font-medium hover:bg-gold-100 transition-colors" data-i18n="nav_about" onclick="closeMobileMenu()">Über Mich</a>
+            <a href="#services" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-gold-800 font-medium hover:bg-gold-100 transition-colors" data-i18n="nav_services" onclick="closeMobileMenu()">Leistungen</a>
+            <a href="#contact" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-gold-800 font-medium hover:bg-gold-100 transition-colors" data-i18n="nav_contact" onclick="closeMobileMenu()">Kontakt</a>
+        </nav>
+        <div class="mt-10 pt-8 border-t border-gold-200">
+            <a href="mailto:janananda8719@gmail.com" class="flex items-center gap-3 px-4 py-3 text-gold-600 hover:text-gold-800 transition-colors text-sm">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                janananda8719@gmail.com
+            </a>
+            <a href="https://maps.app.goo.gl/nPdbvGpqwqYGgjyy5?g_st=iw" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 text-gold-600 hover:text-gold-800 transition-colors text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span data-i18n="mobile_address">Elsdorf, Deutschland</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: linear-gradient(160deg, #3D2B1F 0%, #5C4033 25%, #6E5628 50%, #556530 75%, #3D2B1F 100%);">
+    <div class="hero-pattern absolute inset-0"></div>
+    <div class="hero-deco1 absolute top-20 left-10 w-72 h-72 rounded-full bg-gold-400/5 blur-3xl"></div>
+    <div class="hero-deco2 absolute bottom-20 right-10 w-96 h-96 rounded-full bg-sage-400/5 blur-3xl"></div>
+    <div class="hero-deco1 absolute top-1/3 right-1/4 w-48 h-48 rounded-full bg-gold-400/3 blur-2xl"></div>
+
+    <svg class="lotus-deco absolute top-32 right-20 w-32 h-32 text-gold-300 hero-deco2" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="40" rx="12" ry="30" transform="rotate(-30 50 50)"/><ellipse cx="50" cy="40" rx="12" ry="30" transform="rotate(30 50 50)"/><ellipse cx="50" cy="40" rx="10" ry="28" transform="rotate(-60 50 50)"/><ellipse cx="50" cy="40" rx="10" ry="28" transform="rotate(60 50 50)"/><circle cx="50" cy="50" r="8"/></svg>
+    <svg class="lotus-deco absolute bottom-40 left-16 w-24 h-24 text-sage-300 hero-deco1" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="40" rx="12" ry="30" transform="rotate(-30 50 50)"/><ellipse cx="50" cy="40" rx="12" ry="30" transform="rotate(30 50 50)"/><ellipse cx="50" cy="40" rx="10" ry="28" transform="rotate(-60 50 50)"/><ellipse cx="50" cy="40" rx="10" ry="28" transform="rotate(60 50 50)"/><circle cx="50" cy="50" r="8"/></svg>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <div class="hero-title mb-6">
+            <span class="inline-block text-gold-300/80 text-sm font-semibold tracking-[0.25em] uppercase mb-4" data-i18n="hero_tag">Traditionell · Ayurvedisch · Entspannend</span>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white">
+                <span data-i18n="hero_title1">Ayurveda &</span><br>
+                <span class="gold-text-shimmer" data-i18n="hero_title2">Wellness Massage</span>
+            </h1>
+        </div>
+        <p class="hero-sub text-lg md:text-xl text-gold-200/80 max-w-2xl mx-auto leading-relaxed font-light" data-i18n="hero_subtitle">Traditionelle ayurvedische Massagen für Körper, Geist und Seele – in Elsdorf, Rhein-Erft-Kreis</p>
+        <div class="hero-line h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-8"></div>
+        <div class="hero-ctas flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#contact" class="btn-gold px-8 py-4 rounded-full text-sm font-semibold tracking-wide inline-flex items-center gap-2">
+                <span data-i18n="hero_cta1">Jetzt Termin anfragen</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#services" class="btn-outline px-8 py-4 rounded-full text-sm font-semibold tracking-wide inline-flex items-center gap-2" style="border-color:rgba(200,169,110,.5); color:#C8A96E;">
+                <span data-i18n="hero_cta2">Unsere Leistungen</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="text-gold-400/60 text-xs tracking-widest uppercase" data-i18n="hero_scroll">Entdecken</span>
+        <i data-lucide="chevron-down" class="w-4 h-4 text-gold-400/60"></i>
+    </div>
+</section>
+
+<!-- ═══════════ WAVE DIVIDER ═══════════ -->
+<div class="wave-divider relative -mt-1" style="background:#FBF7F0;">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 C360,100 720,0 1080,50 C1260,70 1380,60 1440,40 L1440,100 L0,100 Z" fill="#FBF7F0"/></svg>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about" class="py-20 md:py-28 bg-gold-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="anim-fade-up order-2 lg:order-1">
+                <div class="about-img-wrapper max-w-md mx-auto lg:mx-0 aspect-[4/5]">
+                    <img src="https://picsum.photos/seed/ayurveda-calm/600/750.jpg" alt="Ayurvedic Massage" class="shadow-xl" loading="lazy">
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="anim-fade-up">
+                    <span class="inline-block text-sage-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4" data-i18n="about_tag">Über Mich</span>
+                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gold-900 mb-6 leading-tight" data-i18n="about_heading">Janananda Mahadamane</h2>
+                    <div class="w-16 h-0.5 bg-gradient-to-r from-gold-400 to-sage-400 mb-8"></div>
+                </div>
+                <div class="anim-fade-up" style="transition-delay:.15s">
+                    <p class="text-gold-800/80 text-lg leading-relaxed mb-6" data-i18n="about_text1">2016 erhielt ich mein Zertifikat für ayurvedische Abhyanga-Massage nach erfolgreicher Ausbildung. 2012 kam ich nach Deutschland und arbeitete 7 Jahre lang als Massage-Therapeut im Buddhistischen Gesundheitszentrum in Frankfurt am Main.</p>
+                    <p class="text-gold-800/80 text-lg leading-relaxed mb-8" data-i18n="about_text2">Nun biete ich traditionelle und entspannende Massagen in der Josef-Feuser-Straße, 50189 Elsdorf an. Lassen Sie mir Ihnen helfen, Ihre innere Balance wiederzufinden.</p>
+                </div>
+                <div class="anim-fade-up" style="transition-delay:.3s">
+                    <div class="flex flex-wrap gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-gold-500"></i></div>
+                            <div><span class="text-sm font-semibold text-gold-900" data-i18n="about_cert_title">Zertifiziert</span><span class="text-xs text-gold-600 block" data-i18n="about_cert_sub">Abhyanga seit 2016</span></div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-sage-400/10 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-sage-500"></i></div>
+                            <div><span class="text-sm font-semibold text-gold-900" data-i18n="about_exp_title">7+ Jahre</span><span class="text-xs text-gold-600 block" data-i18n="about_exp_sub">Berufserfahrung</span></div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center"><i data-lucide="heart" class="w-5 h-5 text-gold-500"></i></div>
+                            <div><span class="text-sm font-semibold text-gold-900" data-i18n="about_passion_title">Mit Leidenschaft</span><span class="text-xs text-gold-600 block" data-i18n="about_passion_sub">Traditionell & ganzheitlich</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ WAVE DIVIDER ═══════════ -->
+<div class="wave-divider relative" style="background:#FBF7F0;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L0,20 C240,60 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 Z" fill="#F5EFE6"/></svg>
+</div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section id="services" class="py-20 md:py-28" style="background:#F5EFE6;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 anim-fade-up">
+            <span class="inline-block text-sage-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4" data-i18n="services_tag">Leistungen & Preise</span>
+            <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gold-900 mb-6" data-i18n="services_heading">Unsere Behandlungen</h2>
+            <p class="text-gold-800/70 text-lg" data-i18n="services_subtitle">Wählen Sie aus unseren traditionellen ayurvedischen und entspannenden Massagen</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="service-card p-8 anim-scale" style="transition-delay:.05s">
+                <div class="w-14 h-14 rounded-2xl bg-gold-400/10 flex items-center justify-center mb-6"><i data-lucide="feather" class="w-6 h-6 text-gold-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc1_name">Nackenmassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc1_desc">Löst Verspannungen im Nacken- und Schulterbereich</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc1_dur">30 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">30 €</span></div>
+                </div>
+            </div>
+
+            <div class="service-card p-8 anim-scale relative" style="transition-delay:.1s">
+                <div class="absolute top-4 right-4 bg-sage-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="svc_popular">Beliebt</div>
+                <div class="w-14 h-14 rounded-2xl bg-sage-400/10 flex items-center justify-center mb-6"><i data-lucide="leaf" class="w-6 h-6 text-sage-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc2_name">Ganzkörpermassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc2_desc">Traditionelle ayurvedische Abhyanga für das ganze Körper</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc2_dur">60 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">70 €</span></div>
+                </div>
+            </div>
+
+            <div class="service-card p-8 anim-scale" style="transition-delay:.15s">
+                <div class="absolute top-4 right-4 bg-gold-400 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="svc_premium">Premium</div>
+                <div class="w-14 h-14 rounded-2xl bg-gold-400/10 flex items-center justify-center mb-6"><i data-lucide="sparkles" class="w-6 h-6 text-gold-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc3_name">Ganzkörpermassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc3_desc">Intensive Tiefenentspannung für Körper und Geist</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc3_dur">90 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">100 €</span></div>
+                </div>
+            </div>
+
+            <div class="service-card p-8 anim-scale" style="transition-delay:.2s">
+                <div class="w-14 h-14 rounded-2xl bg-sage-400/10 flex items-center justify-center mb-6"><i data-lucide="heart-pulse" class="w-6 h-6 text-sage-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc4_name">Fußreflexzonenmassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc4_desc">Gezielte Stimulation der Reflexzonen für ganzheitliches Wohlbefinden</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc4_dur">30 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">30 €</span></div>
+                </div>
+            </div>
+
+            <div class="service-card p-8 anim-scale" style="transition-delay:.25s">
+                <div class="w-14 h-14 rounded-2xl bg-gold-400/10 flex items-center justify-center mb-6"><i data-lucide="droplet" class="w-6 h-6 text-gold-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc5_name">Rückenmassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc5_desc">Effektive Lösung für Rückenbeschwerden und Verspannungen</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc5_dur">30 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">30 €</span></div>
+                </div>
+            </div>
+
+            <div class="service-card p-8 anim-scale" style="transition-delay:.3s">
+                <div class="w-14 h-14 rounded-2xl bg-sage-400/10 flex items-center justify-center mb-6"><i data-lucide="sun" class="w-6 h-6 text-sage-500"></i></div>
+                <h3 class="font-display text-xl font-semibold text-gold-900 mb-2" data-i18n="svc6_name">Rückenmassage</h3>
+                <p class="text-gold-800/60 text-sm mb-6" data-i18n="svc6_desc">Intensive Behandlung für tiefe Verspannungen und Schmerzlinderung</p>
+                <div class="flex items-end justify-between mt-auto">
+                    <div><span class="text-gold-400 text-xs font-medium uppercase tracking-wider" data-i18n="svc_dur">Dauer</span><span class="text-gold-900 font-semibold block" data-i18n="svc6_dur">60 Min.</span></div>
+                    <div class="text-right"><span class="font-display text-3xl font-bold gold-text">55 €</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-14 anim-fade-up">
+            <a href="#contact" class="btn-gold px-8 py-4 rounded-full text-sm font-semibold tracking-wide inline-flex items-center gap-2">
+                <span data-i18n="services_cta">Termin vereinbaren</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ WAVE DIVIDER ═══════════ -->
+<div class="wave-divider relative" style="background:#F5EFE6;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L0,30 C360,0 720,60 1080,20 C1260,0 1380,30 1440,20 L1440,0 Z" fill="#FBF7F0"/></svg>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="py-20 md:py-28 bg-gold-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 anim-fade-up">
+            <span class="inline-block text-sage-500 text-xs font-semibold tracking-[0.2em] uppercase mb-4" data-i18n="contact_tag">Kontakt</span>
+            <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gold-900 mb-6" data-i18n="contact_heading">Vereinbaren Sie Ihren Termin</h2>
+            <p class="text-gold-800/70 text-lg" data-i18n="contact_subtitle">Wir freuen uns auf Ihre Nachricht – kontaktieren Sie uns ganz einfach</p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-10 lg:gap-16">
+            <div class="lg:col-span-3 anim-fade-up">
+                <form id="contact-form" class="bg-white/70 backdrop-blur-sm border border-gold-200 rounded-3xl p-8 md:p-10 shadow-sm">
+                    <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                        <div>
+                            <label class="text-sm font-medium text-gold-800 mb-2 block" data-i18n="form_name_label">Ihr Name</label>
+                            <input type="text" id="form-name" class="form-input" data-i18n-placeholder="form_name_ph" placeholder="Max Mustermann" required>
+                            <span class="text-xs text-red-400 mt-1 hidden" id="err-name" data-i18n="form_name_err">Bitte geben Sie Ihren Namen ein</span>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gold-800 mb-2 block" data-i18n="form_email_label">E-Mail-Adresse</label>
+                            <input type="email" id="form-email" class="form-input" data-i18n-placeholder="form_email_ph" placeholder="max@beispiel.de" required>
+                            <span class="text-xs text-red-400 mt-1 hidden" id="err-email" data-i18n="form_email_err">Bitte geben Sie eine gültige E-Mail ein</span>
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label class="text-sm font-medium text-gold-800 mb-2 block" data-i18n="form_service_label">Gewünschte Behandlung</label>
+                        <select id="form-service" class="form-input" style="appearance:auto;" required>
+                            <option value="" data-i18n="form_service_default">Bitte wählen...</option>
+                            <option value="neck" data-i18n="opt_neck">Nackenmassage (30 Min. – 30 €)</option>
+                            <option value="full60" data-i18n="opt_full60">Ganzkörpermassage (60 Min. – 70 €)</option>
+                            <option value="full90" data-i18n="opt_full90">Ganzkörpermassage (90 Min. – 100 €)</option>
+                            <option value="foot" data-i18n="opt_foot">Fußreflexzonenmassage (30 Min. – 30 €)</option>
+                            <option value="back30" data-i18n="opt_back30">Rückenmassage (30 Min. – 30 €)</option>
+                            <option value="back60" data-i18n="opt_back60">Rückenmassage (60 Min. – 55 €)</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="text-sm font-medium text-gold-800 mb-2 block" data-i18n="form_msg_label">Ihre Nachricht</label>
+                        <textarea id="form-message" class="form-input" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Beschreiben Sie Ihr Anliegen..." required></textarea>
+                        <span class="text-xs text-red-400 mt-1 hidden" id="err-msg" data-i18n="form_msg_err">Bitte geben Sie eine Nachricht ein</span>
+                    </div>
+                    <button type="submit" class="btn-gold w-full py-4 rounded-xl text-sm font-semibold tracking-wide flex items-center justify-center gap-2">
+                        <span data-i18n="form_submit">Nachricht senden</span><i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 anim-fade-up" style="transition-delay:.15s">
+                <div class="space-y-6">
+                    <div class="bg-white/70 backdrop-blur-sm border border-gold-200 rounded-2xl p-6 flex items-start gap-4 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-gold-500"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-gold-900 mb-1" data-i18n="contact_address_label">Adresse</h4>
+                            <p class="text-gold-800/70 text-sm leading-relaxed">Josef-Feuser-Straße<br>50189 Elsdorf, Deutschland</p>
+                            <a href="https://maps.app.goo.gl/nPdbvGpqwqYGgjyy5?g_st=iw" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-gold-500 text-sm font-medium mt-2 hover:text-gold-700 transition-colors">
+                                <span data-i18n="contact_directions">Route planen</span><i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="mailto:janananda8719@gmail.com" class="bg-white/70 backdrop-blur-sm border border-gold-200 rounded-2xl p-6 flex items-start gap-4 hover:shadow-md transition-shadow group block">
+                        <div class="w-12 h-12 rounded-xl bg-sage-400/10 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-5 h-5 text-sage-500"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-gold-900 mb-1" data-i18n="contact_email_label">E-Mail</h4>
+                            <p class="text-gold-800/70 text-sm">janananda8719@gmail.com</p>
+                            <span class="inline-flex items-center gap-1 text-sage-500 text-sm font-medium mt-2 group-hover:text-sage-700 transition-colors">
+                                <span data-i18n="contact_email_action">E-Mail schreiben</span><i data-lucide="arrow-right" class="w-3 h-3 transition-transform group-hover:translate-x-1"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/4917612345678?text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren." id="whatsapp-link" target="_blank" rel="noopener" class="bg-white/70 backdrop-blur-sm border border-green-200 rounded-2xl p-6 flex items-start gap-4 hover:shadow-md transition-shadow group block">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gold-900 mb-1">WhatsApp</h4>
+                            <p class="text-gold-800/70 text-sm" data-i18n="contact_whatsapp_text">Direkt und unkompliziert</p>
+                            <span class="inline-flex items-center gap-1 text-green-600 text-sm font-medium mt-2 group-hover:text-green-700 transition-colors">
+                                <span data-i18n="contact_whatsapp_action">Jetzt schreiben</span><i data-lucide="arrow-right" class="w-3 h-3 transition-transform group-hover:translate-x-1"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <div class="bg-white/70 backdrop-blur-sm border border-gold-200 rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-5 h-5 text-gold-500"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-gold-900 mb-1" data-i18n="contact_hours_label">Öffnungszeiten</h4>
+                            <p class="text-gold-800/70 text-sm leading-relaxed" data-i18n="contact_hours_text">Nach vorheriger Terminvereinbarung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 anim-fade-up">
+            <div class="map-container">
+                <iframe src="https://maps.google.com/maps?q=Josef-Feuser-Stra%C3%9Fe+50189+Elsdorf+Germany&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="400" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Standort Ayurveda Massage Elsdorf"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="bg-gold-900 text-gold-200 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-10 mb-12">
+            <div>
+                <!-- Footer Logo (Updated with img tag) -->
+                <div class="flex items-center gap-3 mb-4">
+                    <!-- Replace 'logo.png' with your actual logo file name -->
+                    <img src="logo.png" alt="Ayurveda und Wellness Massage Elsdorf Logo" class="h-10 w-auto">
+                    <div><span class="font-display font-semibold text-white text-base" data-i18n="footer_brand">Ayurveda Elsdorf</span></div>
+                </div>
+                <p class="text-gold-200/60 text-sm leading-relaxed max-w-xs" data-i18n="footer_desc">Traditionelle ayurvedische Massagen für Ihr Wohlbefinden. Zertifiziert und mit langjähriger Erfahrung.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4 text-sm uppercase tracking-wider" data-i18n="footer_links">Schnellzugriff</h4>
+                <nav class="space-y-2.5">
+                    <a href="#home" class="block text-gold-200/60 text-sm hover:text-gold-400 transition-colors" data-i18n="nav_home">Startseite</a>
+                    <a href="#about" class="block text-gold-200/60 text-sm hover:text-gold-400 transition-colors" data-i18n="nav_about">Über Mich</a>
+                    <a href="#services" class="block text-gold-200/60 text-sm hover:text-gold-400 transition-colors" data-i18n="nav_services">Leistungen</a>
+                    <a href="#contact" class="block text-gold-200/60 text-sm hover:text-gold-400 transition-colors" data-i18n="nav_contact">Kontakt</a>
+                </nav>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4 text-sm uppercase tracking-wider" data-i18n="footer_contact_title">Kontakt</h4>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-gold-400 mt-0.5 flex-shrink-0"></i><span class="text-gold-200/60 text-sm">Josef-Feuser-Straße, 50189 Elsdorf</span></div>
+                    <a href="mailto:janananda8719@gmail.com" class="flex items-center gap-3 text-gold-200/60 text-sm hover:text-gold-400 transition-colors"><i data-lucide="mail" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>janananda8719@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gold-800/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-gold-200/40 text-sm" data-i18n="footer_copy">© 2025 Ayurveda und Wellness Massage Elsdorf. Alle Rechte vorbehalten.</p>
+            <p class="text-gold-200/30 text-xs" data-i18n="footer_owner">Inhaber: Janananda Mahadamane</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════ WHATSAPP FLOAT ═══════════ -->
+<a href="https://wa.me/4917612345678?text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren." id="whatsapp-float" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══════════ SCROLL TO TOP ═══════════ -->
+<button id="scroll-top" class="scroll-top" aria-label="Scroll to top"><i data-lucide="chevron-up" class="w-5 h-5"></i></button>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+const T = {
+    de: {
+        header_brand: 'Ayurveda Elsdorf', header_sub: 'Wellness & Massage', nav_home: 'Startseite', nav_about: 'Über Mich', nav_services: 'Leistungen', nav_contact: 'Kontakt', mobile_address: 'Elsdorf, Deutschland', hero_tag: 'Traditionell · Ayurvedisch · Entspannend', hero_title1: 'Ayurveda &', hero_title2: 'Wellness Massage', hero_subtitle: 'Traditionelle ayurvedische Massagen für Körper, Geist und Seele – in Elsdorf, Rhein-Erft-Kreis', hero_cta1: 'Jetzt Termin anfragen', hero_cta2: 'Unsere Leistungen', hero_scroll: 'Entdecken', about_tag: 'Über Mich', about_heading: 'Janananda Mahadamane', about_text1: '2016 erhielt ich mein Zertifikat für ayurvedische Abhyanga-Massage nach erfolgreicher Ausbildung. 2012 kam ich nach Deutschland und arbeitete 7 Jahre lang als Massage-Therapeut im Buddhistischen Gesundheitszentrum in Frankfurt am Main.', about_text2: 'Nun biete ich traditionelle und entspannende Massagen in der Josef-Feuser-Straße, 50189 Elsdorf an. Lassen Sie mir Ihnen helfen, Ihre innere Balance wiederzufinden.', about_cert_title: 'Zertifiziert', about_cert_sub: 'Abhyanga seit 2016', about_exp_title: '7+ Jahre', about_exp_sub: 'Berufserfahrung', about_passion_title: 'Mit Leidenschaft', about_passion_sub: 'Traditionell & ganzheitlich', services_tag: 'Leistungen & Preise', services_heading: 'Unsere Behandlungen', services_subtitle: 'Wählen Sie aus unseren traditionellen ayurvedischen und entspannenden Massagen', services_cta: 'Termin vereinbaren', svc_dur: 'Dauer', svc1_name: 'Nackenmassage', svc1_desc: 'Löst Verspannungen im Nacken- und Schulterbereich', svc1_dur: '30 Min.', svc2_name: 'Ganzkörpermassage', svc2_desc: 'Traditionelle ayurvedische Abhyanga für das ganze Körper', svc2_dur: '60 Min.', svc3_name: 'Ganzkörpermassage', svc3_desc: 'Intensive Tiefenentspannung für Körper und Geist', svc3_dur: '90 Min.', svc4_name: 'Fußreflexzonenmassage', svc4_desc: 'Gezielte Stimulation der Reflexzonen für ganzheitliches Wohlbefinden', svc4_dur: '30 Min.', svc5_name: 'Rückenmassage', svc5_desc: 'Effektive Lösung für Rückenbeschwerden und Verspannungen', svc5_dur: '30 Min.', svc6_name: 'Rückenmassage', svc6_desc: 'Intensive Behandlung für tiefe Verspannungen und Schmerzlinderung', svc6_dur: '60 Min.', svc_popular: 'Beliebt', svc_premium: 'Premium', contact_tag: 'Kontakt', contact_heading: 'Vereinbaren Sie Ihren Termin', contact_subtitle: 'Wir freuen uns auf Ihre Nachricht – kontaktieren Sie uns ganz einfach', contact_address_label: 'Adresse', contact_directions: 'Route planen', contact_email_label: 'E-Mail', contact_email_action: 'E-Mail schreiben', contact_whatsapp_text: 'Direkt und unkompliziert', contact_whatsapp_action: 'Jetzt schreiben', contact_hours_label: 'Öffnungszeiten', contact_hours_text: 'Nach vorheriger Terminvereinbarung', form_name_label: 'Ihr Name', form_name_ph: 'Max Mustermann', form_name_err: 'Bitte geben Sie Ihren Namen ein', form_email_label: 'E-Mail-Adresse', form_email_ph: 'max@beispiel.de', form_email_err: 'Bitte geben Sie eine gültige E-Mail ein', form_service_label: 'Gewünschte Behandlung', form_service_default: 'Bitte wählen...', form_msg_label: 'Ihre Nachricht', form_msg_ph: 'Beschreiben Sie Ihr Anliegen...', form_msg_err: 'Bitte geben Sie eine Nachricht ein', form_submit: 'Nachricht senden', form_success: 'Vielen Dank! Ihre Nachricht wurde gesendet.', form_error: 'Bitte füllen Sie alle Pflichtfelder korrekt aus.', opt_neck: 'Nackenmassage (30 Min. – 30 €)', opt_full60: 'Ganzkörpermassage (60 Min. – 70 €)', opt_full90: 'Ganzkörpermassage (90 Min. – 100 €)', opt_foot: 'Fußreflexzonenmassage (30 Min. – 30 €)', opt_back30: 'Rückenmassage (30 Min. – 30 €)', opt_back60: 'Rückenmassage (60 Min. – 55 €)', footer_brand: 'Ayurveda Elsdorf', footer_desc: 'Traditionelle ayurvedische Massagen für Ihr Wohlbefinden. Zertifiziert und mit langjähriger Erfahrung.', footer_links: 'Schnellzugriff', footer_contact_title: 'Kontakt', footer_copy: '© 2025 Ayurveda und Wellness Massage Elsdorf. Alle Rechte vorbehalten.', footer_owner: 'Inhaber: Janananda Mahadamane',
+    },
+    en: {
+        header_brand: 'Ayurveda Elsdorf', header_sub: 'Wellness & Massage', nav_home: 'Home', nav_about: 'About', nav_services: 'Services', nav_contact: 'Contact', mobile_address: 'Elsdorf, Germany', hero_tag: 'Traditional · Ayurvedic · Relaxing', hero_title1: 'Ayurveda &', hero_title2: 'Wellness Massage', hero_subtitle: 'Traditional Ayurvedic massages for body, mind and soul – in Elsdorf, Rhein-Erft-Kreis', hero_cta1: 'Book Appointment', hero_cta2: 'Our Services', hero_scroll: 'Discover', about_tag: 'About Me', about_heading: 'Janananda Mahadamane', about_text1: 'I received my certificate in Ayurvedic Abhyanga massage in 2016 after successfully completing my training. In 2012, I came to Germany and worked as a massage therapist at the Buddhist Health Center in Frankfurt am Main for 7 years.', about_text2: 'Now, I offer traditional and relaxing massages at Josef-Feuser-Straße, 50189 Elsdorf. Let me help you restore your inner balance.', about_cert_title: 'Certified', about_cert_sub: 'Abhyanga since 2016', about_exp_title: '7+ Years', about_exp_sub: 'Professional experience', about_passion_title: 'With Passion', about_passion_sub: 'Traditional & holistic', services_tag: 'Services & Prices', services_heading: 'Our Treatments', services_subtitle: 'Choose from our traditional Ayurvedic and relaxing massages', services_cta: 'Book Appointment', svc_dur: 'Duration', svc1_name: 'Neck Massage', svc1_desc: 'Releases tension in the neck and shoulder area', svc1_dur: '30 min', svc2_name: 'Full Body Massage', svc2_desc: 'Traditional Ayurvedic Abhyanga for the entire body', svc2_dur: '60 min', svc3_name: 'Full Body Massage', svc3_desc: 'Intensive deep relaxation for body and mind', svc3_dur: '90 min', svc4_name: 'Foot Reflexology', svc4_desc: 'Targeted stimulation of reflex zones for holistic well-being', svc4_dur: '30 min', svc5_name: 'Back Massage', svc5_desc: 'Effective relief for back pain and tension', svc5_dur: '30 min', svc6_name: 'Back Massage', svc6_desc: 'Intensive treatment for deep tension and pain relief', svc6_dur: '60 min', svc_popular: 'Popular', svc_premium: 'Premium', contact_tag: 'Contact', contact_heading: 'Book Your Appointment', contact_subtitle: 'We look forward to your message – contact us easily', contact_address_label: 'Address', contact_directions: 'Get directions', contact_email_label: 'Email', contact_email_action: 'Send email', contact_whatsapp_text: 'Direct and convenient', contact_whatsapp_action: 'Message now', contact_hours_label: 'Opening Hours', contact_hours_text: 'By appointment only', form_name_label: 'Your Name', form_name_ph: 'John Smith', form_name_err: 'Please enter your name', form_email_label: 'Email Address', form_email_ph: 'john@example.com', form_email_err: 'Please enter a valid email', form_service_label: 'Desired Treatment', form_service_default: 'Please select...', form_msg_label: 'Your Message', form_msg_ph: 'Describe your request...', form_msg_err: 'Please enter a message', form_submit: 'Send Message', form_success: 'Thank you! Your message has been sent.', form_error: 'Please fill in all required fields correctly.', opt_neck: 'Neck Massage (30 min – 30 €)', opt_full60: 'Full Body Massage (60 min – 70 €)', opt_full90: 'Full Body Massage (90 min – 100 €)', opt_foot: 'Foot Reflexology (30 min – 30 €)', opt_back30: 'Back Massage (30 min – 30 €)', opt_back60: 'Back Massage (60 min – 55 €)', footer_brand: 'Ayurveda Elsdorf', footer_desc: 'Traditional Ayurvedic massages for your well-being. Certified and with years of experience.', footer_links: 'Quick Links', footer_contact_title: 'Contact', footer_copy: '© 2025 Ayurveda & Wellness Massage Elsdorf. All rights reserved.', footer_owner: 'Owner: Janananda Mahadamane',
+    }
+};
+
+let currentLang = localStorage.getItem('lang') || 'de';
+
+function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (T[lang][key] !== undefined) el.placeholder = T[lang][key];
+    });
+    document.querySelectorAll('select option[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+    });
+    document.getElementById('lang-de').classList.toggle('active', lang === 'de');
+    document.getElementById('lang-de').classList.toggle('text-gold-600', lang !== 'de');
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-en').classList.toggle('text-gold-600', lang !== 'en');
+    const waMsg = lang === 'de' ? 'Hallo%2C%20ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren.' : 'Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+    document.getElementById('whatsapp-float').href = `https://wa.me/4917612345678?text=${waMsg}`;
+    document.getElementById('whatsapp-link').href = `https://wa.me/4917612345678?text=${waMsg}`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setLanguage(currentLang);
+    lucide.createIcons();
+
+    const header = document.getElementById('header');
+    const handleScroll = () => { header.classList.toggle('scrolled', window.scrollY > 60); };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const overlay = document.getElementById('mobile-overlay');
+    const drawer = document.getElementById('mobile-drawer');
+    const openMobileMenu = () => { overlay.classList.add('open'); drawer.classList.add('open'); document.body.style.overflow = 'hidden'; };
+    const closeMobileMenu = () => { overlay.classList.remove('open'); drawer.classList.remove('open'); document.body.style.overflow = ''; };
+    menuToggle.addEventListener('click', openMobileMenu);
+    menuClose.addEventListener('click', closeMobileMenu);
+    overlay.addEventListener('click', closeMobileMenu);
+    window.closeMobileMenu = closeMobileMenu;
+
+    const animElements = document.querySelectorAll('.anim-fade-up, .anim-fade, .anim-scale');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    animElements.forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => { const top = section.offsetTop - 120; if (window.scrollY >= top) current = section.getAttribute('id'); });
+        navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === `#${current}`) link.classList.add('active'); });
+    }, { passive: true });
+
+    const form = document.getElementById('contact-form');
+    const formName = document.getElementById('form-name');
+    const formEmail = document.getElementById('form-email');
+    const formMessage = document.getElementById('form-message');
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+    const errMsg = document.getElementById('err-msg');
+    function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+    function clearErrors() { [formName, formEmail, formMessage].forEach(el => el.classList.remove('error')); [errName, errEmail, errMsg].forEach(el => el.classList.add('hidden')); }
+    function showToast(message, type) { const toast = document.getElementById('toast'); toast.textContent = message; toast.className = `toast ${type}`; requestAnimationFrame(() => toast.classList.add('show')); setTimeout(() => toast.classList.remove('show'), 4000); }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault(); clearErrors(); let valid = true;
+        if (!formName.value.trim()) { formName.classList.add('error'); errName.classList.remove('hidden'); valid = false; }
+        if (!formEmail.value.trim() || !validateEmail(formEmail.value)) { formEmail.classList.add('error'); errEmail.classList.remove('hidden'); valid = false; }
+        if (!formMessage.value.trim()) { formMessage.classList.add('error'); errMsg.classList.remove('hidden'); valid = false; }
+        if (!valid) { showToast(T[currentLang].form_error, 'error'); return; }
+        const subject = encodeURIComponent(`Terminanfrage: ${document.getElementById('form-service').value || 'Allgemein'}`);
+        const body = encodeURIComponent(`Name: ${formName.value.trim()}\nE-Mail: ${formEmail.value.trim()}\nBehandlung: ${document.getElementById('form-service').value || 'Nicht ausgewählt'}\n\nNachricht:\n${formMessage.value.trim()}`);
+        window.location.href = `mailto:janananda8719@gmail.com?subject=${subject}&body=${body}`;
+        showToast(T[currentLang].form_success, 'success'); form.reset();
+    });
+    formName.addEventListener('input', () => { formName.classList.remove('error'); errName.classList.add('hidden'); });
+    formEmail.addEventListener('input', () => { formEmail.classList.remove('error'); errEmail.classList.add('hidden'); });
+    formMessage.addEventListener('input', () => { formMessage.classList.remove('error'); errMsg.classList.add('hidden'); });
+});
+</script>
+</body>
+</html>
